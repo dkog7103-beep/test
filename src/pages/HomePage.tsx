@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import DateNav from '../components/DateNav'
 import GameCard from '../components/GameCard'
+import GameDetail from '../components/GameDetail'
 import Notice from '../components/Notice'
 import { fetchGames } from '../services/kboApi'
 import type { Game } from '../types/kbo'
@@ -19,6 +20,7 @@ function HomePage() {
   const [errorMessage, setErrorMessage] = useState('')
   const [updatedAt, setUpdatedAt] = useState('')
   const [reloadToken, setReloadToken] = useState(0)
+  const [selectedGame, setSelectedGame] = useState<Game | null>(null)
 
   // 자동 갱신 타이머가 항상 최신 경기 목록을 볼 수 있도록 따로 보관한다.
   const gamesRef = useRef<Game[]>([])
@@ -64,6 +66,7 @@ function HomePage() {
   }, [dateKey, reloadToken])
 
   const reload = () => setReloadToken((token) => token + 1)
+  const closeDetail = useCallback(() => setSelectedGame(null), [])
   const autoRefreshOn =
     dateKey === todayKey() || games.some((game) => game.status === 'LIVE')
 
@@ -115,10 +118,12 @@ function HomePage() {
       {loadState === 'ready' && games.length > 0 && (
         <div className="home__grid">
           {games.map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard key={game.id} game={game} onSelect={setSelectedGame} />
           ))}
         </div>
       )}
+
+      {selectedGame && <GameDetail game={selectedGame} onClose={closeDetail} />}
     </>
   )
 }

@@ -1,0 +1,124 @@
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.detail__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  border: none;
+  width: 100%;
+  cursor: default;
+}
+
+.detail__panel {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100svh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.detail__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.detail__close {
+  flex-shrink: 0;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.detail__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.detail__body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.detail__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.detail__skeleton {
+  height: 260px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  animation: detail-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes detail-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail__skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .detail__panel {
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .detail__columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

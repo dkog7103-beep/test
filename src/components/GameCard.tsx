@@ -48,14 +48,14 @@ type TeamRowProps = {
 
 function TeamRow({ team, side, isWinner, showScore }: TeamRowProps) {
   return (
-    <div className={`team-row${isWinner ? ' team-row--winner' : ''}`}>
+    <span className={`team-row${isWinner ? ' team-row--winner' : ''}`}>
       <span className="team-row__side">{side}</span>
       <TeamEmblem team={team} />
       <span className="team-row__name">{team.name}</span>
       <span className={`team-row__score${showScore ? '' : ' team-row__score--pending'}`}>
         {showScore ? team.score : '-'}
       </span>
-    </div>
+    </span>
   )
 }
 
@@ -63,14 +63,26 @@ function isWinnerSide(game: Game, side: GameSide): boolean {
   return game.status === 'RESULT' && game.winner === side
 }
 
-function GameCard({ game }: { game: Game }) {
+type GameCardProps = {
+  game: Game
+  onSelect: (game: Game) => void
+}
+
+function GameCard({ game, onSelect }: GameCardProps) {
   const showScore = game.status === 'LIVE' || game.status === 'RESULT'
   // 진행 중일 때는 "5회초"처럼 이닝이 내려오므로 그대로 보여주는 편이 더 정확하다.
   const badgeText = game.status === 'LIVE' && game.statusLabel ? game.statusLabel : STATUS_LABEL[game.status]
+  const scoreText = showScore ? `${game.away.score} 대 ${game.home.score}` : '경기 전'
 
   return (
-    <article className={`game-card${game.status === 'LIVE' ? ' game-card--live' : ''}`}>
-      <div className="game-card__top">
+    // 카드 전체가 버튼이다. 작은 영역만 누르게 하면 빗나가기 쉽다.
+    <button
+      type="button"
+      className={`game-card${game.status === 'LIVE' ? ' game-card--live' : ''}`}
+      onClick={() => onSelect(game)}
+      aria-label={`${game.away.name} 대 ${game.home.name}, ${scoreText}. 라인업 보기`}
+    >
+      <span className="game-card__top">
         <span className={`game-card__badge${STATUS_MODIFIER[game.status]}`}>
           {game.status === 'LIVE' && <span className="game-card__dot" />}
           {badgeText}
@@ -79,9 +91,9 @@ function GameCard({ game }: { game: Game }) {
           {game.stadium ? `${game.stadium} · ` : ''}
           {formatStartTime(game.startTime)}
         </span>
-      </div>
+      </span>
 
-      <div className="game-card__teams">
+      <span className="game-card__teams">
         <TeamRow
           team={game.away}
           side="원정"
@@ -94,8 +106,10 @@ function GameCard({ game }: { game: Game }) {
           isWinner={isWinnerSide(game, 'HOME')}
           showScore={showScore}
         />
-      </div>
-    </article>
+      </span>
+
+      <span className="game-card__more">라인업 · 타순 보기 ›</span>
+    </button>
   )
 }
 

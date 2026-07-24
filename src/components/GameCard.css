@@ -1,8 +1,17 @@
 .game-card {
+  display: block;
+  width: 100%;
   padding: 14px 16px;
+  text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.game-card:hover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .game-card--live {
@@ -77,6 +86,19 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.game-card__more {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.game-card:hover .game-card__more {
+  color: var(--accent);
 }
 
 .team-row {
