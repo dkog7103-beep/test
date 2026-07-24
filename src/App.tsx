@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Header from './components/Header'
 import TabNav from './components/TabNav'
 import HomePage from './pages/HomePage'
+import NewsPage from './pages/NewsPage'
 import StandingsPage from './pages/StandingsPage'
 import VotePage from './pages/VotePage'
 import './App.css'
@@ -9,7 +10,8 @@ import './App.css'
 const TABS = [
   { id: 'games', label: '경기 일정' },
   { id: 'standings', label: '순위' },
-  { id: 'vote', label: '응원 팀 투표' },
+  { id: 'news', label: '뉴스' },
+  { id: 'vote', label: '투표' },
 ] as const
 
 type TabId = (typeof TABS)[number]['id']
@@ -24,6 +26,7 @@ function App() {
       <main className="app__main">
         {activeTab === 'games' && <HomePage />}
         {activeTab === 'standings' && <StandingsPage />}
+        {activeTab === 'news' && <NewsPage />}
         {activeTab === 'vote' && <VotePage />}
       </main>
       <footer className="app__footer">
