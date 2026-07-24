@@ -1,0 +1,165 @@
+.standings__intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 2px 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.standings__season {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 표가 좁은 화면에서 잘리지 않고 가로로 스크롤되게 한다 */
+.standings__scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.standings__table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.standings__table th,
+.standings__table td {
+  padding: 10px 8px;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.standings__table th {
+  position: sticky;
+  top: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+/* th 의 오른쪽 정렬이 아래 열 정렬을 덮어쓰지 않도록 더 구체적으로 지정한다 */
+.standings__table th.standings__rank {
+  text-align: center;
+}
+
+.standings__table th.standings__team {
+  text-align: left;
+}
+
+.standings__table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.standings__table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* 5위까지 포스트시즌 진출 */
+.standings__row--cut {
+  border-bottom: 1px solid var(--accent) !important;
+}
+
+.standings__rank {
+  width: 42px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.standings__rank--top {
+  color: var(--accent);
+}
+
+.standings__team {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.standings__team-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.standings__emblem {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.standings__team-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.standings__wra {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.standings__last-five {
+  display: inline-flex;
+  gap: 3px;
+  padding-left: 8px;
+}
+
+.standings__mark {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.standings__mark--w {
+  background: rgba(77, 163, 255, 0.2);
+  color: var(--accent);
+}
+
+.standings__mark--l {
+  background: rgba(255, 77, 79, 0.18);
+  color: var(--live);
+}
+
+.standings__legend {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.standings__skeleton {
+  height: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  animation: standings-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes standings-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standings__skeleton {
+    animation: none;
+  }
+}
