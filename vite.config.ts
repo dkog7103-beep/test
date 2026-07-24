@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import kboSchedule from './api/kbo-schedule.ts'
 import kboPreview from './api/kbo-preview.ts'
 import kboStandings from './api/kbo-standings.ts'
+import kboNews from './api/kbo-news.ts'
 
 type ApiHandler = (request: Request) => Promise<Response>
 
@@ -37,6 +38,7 @@ export default defineConfig({
       '/api/kbo-schedule': kboSchedule,
       '/api/kbo-preview': kboPreview,
       '/api/kbo-standings': kboStandings,
+      '/api/kbo-news': kboNews,
     }),
   ],
   server: {
