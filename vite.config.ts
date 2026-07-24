@@ -28,4 +28,10 @@ function kboApiDevServer(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), kboApiDevServer()],
+  server: {
+    // 기본값으로 두면 IPv6(::1)에만 열려서, localhost 를 127.0.0.1 로 해석하는
+    // 브라우저에서는 "연결 거부"가 난다. true 로 두면 IPv4/IPv6 양쪽에 열린다.
+    // 같은 와이파이의 휴대폰에서 접속해 모바일 화면을 확인할 때도 필요하다.
+    host: true,
+  },
 })

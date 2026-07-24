@@ -10,8 +10,8 @@
 }
 
 .date-nav__arrow {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -41,7 +41,8 @@
 }
 
 .date-nav__today {
-  padding: 3px 12px;
+  min-height: 34px;
+  padding: 6px 16px;
   font-size: 12px;
   background: transparent;
   color: var(--accent);

@@ -9,7 +9,8 @@
 }
 
 .home__refresh {
-  padding: 5px 12px;
+  min-height: 36px;
+  padding: 7px 18px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 999px;
