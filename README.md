@@ -8,10 +8,11 @@ KBO 리그의 날짜별 경기 일정과 스코어를 로그인 없이 확인하
 2. **경기 상태 표시** — 경기 전 / 진행 중(이닝 표시) / 경기 종료 / 경기 취소를 구분해 보여줍니다.
 3. **30초 자동 갱신** — 진행 중인 경기가 있으면 30초마다 점수를 다시 불러옵니다.
    (탭이 가려져 있거나 이미 끝난 과거 경기만 있으면 갱신하지 않습니다.)
+4. **응원 팀 투표** — 10개 구단 중 한 팀에 투표하고 득표율을 막대그래프로 봅니다. (Supabase)
 
 ## 기술 스택
 
-React · Vite · TypeScript · Vercel (서버리스 함수)
+React · Vite · TypeScript · Supabase · Vercel (서버리스 함수)
 
 ## 실행 방법
 
@@ -32,19 +33,31 @@ npm run preview  # 빌드 결과 미리보기
 ```
 api/
   kbo-schedule.ts     경기 정보 프록시 (Vercel 서버리스 함수)
+supabase/
+  schema.sql          투표 테이블 · RLS · 투표 함수 정의
 src/
   components/
     Header.tsx        상단 타이틀
+    TabNav.tsx        경기 일정 / 응원 팀 투표 전환
     DateNav.tsx       날짜 이동 바
     GameCard.tsx      경기 한 건을 보여주는 카드
+    TeamVoteRow.tsx   구단 한 줄 (득표율 막대 + 투표 버튼)
+    Notice.tsx        안내 상자 (오류 · 결과 없음 · 설정 필요)
   pages/
     HomePage.tsx      경기 목록 화면, 자동 갱신 로직
+    VotePage.tsx      투표 화면
   services/
     kboApi.ts         경기 데이터 조회 및 가공
+    supabase.ts       Supabase 클라이언트 (설정이 없으면 null)
+    voteApi.ts        득표 조회 및 투표 요청
   types/
     kbo.ts            경기 관련 타입 정의
+    vote.ts           투표 관련 타입 정의
+  constants/
+    teams.ts          KBO 10개 구단 코드 · 이름 · 엠블럼 주소
   utils/
     date.ts           날짜 계산 및 표시 형식
+    voteStorage.ts    이 브라우저에서 투표했는지 기록
 ```
 
 ## 데이터 출처와 프록시가 필요한 이유
@@ -61,11 +74,39 @@ src/
 공식 API가 아니므로 응답 구조가 바뀔 수 있습니다. `src/services/kboApi.ts`에서 형식을 검사하고,
 문제가 생기면 화면에 안내 메시지와 [다시 시도] 버튼을 표시합니다.
 
+## 응원 팀 투표 설정 (Supabase)
+
+투표 기능은 Supabase 설정이 있을 때만 켜집니다. 설정이 없으면 투표 탭에 안내 문구가 나오고,
+경기 일정 기능은 그대로 동작합니다.
+
+1. [supabase.com](https://supabase.com)에서 프로젝트를 만듭니다.
+2. 대시보드 > **SQL Editor**에 [`supabase/schema.sql`](supabase/schema.sql) 내용을 붙여넣고 실행합니다.
+3. 대시보드 > **Project Settings > API**에서 URL과 `anon public` 키를 확인합니다.
+4. `.env.example`을 복사해 `.env.local`을 만들고 두 값을 채웁니다.
+5. `npm run dev`를 다시 실행합니다. (환경변수는 서버 시작 시점에 읽습니다)
+
+### 데이터를 지키는 방법
+
+로그인 기능이 없어서 누구나 접근할 수 있는 구조입니다. 그래서 이렇게 막아 두었습니다.
+
+- `team_votes` 테이블에 **RLS를 켜고 조회(select) 정책만** 만들었습니다.
+  insert / update / delete 정책이 없으므로 브라우저에서 득표 수를 고치거나 지울 수 없습니다.
+- 투표는 `vote_for_team()` 함수로만 가능합니다. 미리 등록된 10개 팀만 정확히 1씩 늘어납니다.
+- **누가 투표했는지는 저장하지 않습니다.** 이름·전화번호·이메일 등 개인정보를 받지 않습니다.
+- 중복 투표는 브라우저의 localStorage로만 막습니다.
+  로그인이 없으므로 "사람당 한 표"는 만들 수 없다는 점을 화면에도 적어 두었습니다.
+
 ## 배포
 
-Vercel에 이 저장소를 연결하면 됩니다. 별도의 API 키가 없으므로 환경변수 설정은 필요 없습니다.
-나중에 키가 필요한 API를 추가한다면 `.env`가 아니라 **Vercel 환경변수**에 등록하고,
-키가 브라우저에 노출되지 않도록 `api/` 아래 서버리스 함수에서만 사용합니다.
+Vercel에 이 저장소를 연결하면 됩니다.
+
+경기 일정 기능은 API 키가 없어 추가 설정 없이 동작합니다.
+투표 기능을 쓰려면 Vercel > Settings > **Environment Variables**에
+`VITE_SUPABASE_URL`과 `VITE_SUPABASE_ANON_KEY`를 등록하고 **다시 배포**해야 합니다.
+`VITE_` 환경변수는 빌드할 때 결과물에 들어가므로, 등록만 하고 재배포하지 않으면 반영되지 않습니다.
+
+`anon public` 키는 원래 브라우저에 노출되는 공개 키입니다. 위의 RLS 설정이 실제 방어선입니다.
+**`service_role` 키는 절대 `VITE_` 환경변수에 넣지 마세요.** 그 키는 RLS를 무시합니다.
 
 ## 협업 규칙 메모
 
