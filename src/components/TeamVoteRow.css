@@ -1,15 +1,35 @@
 .vote-row {
-  padding: 12px 14px;
+  list-style: none;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  list-style: none;
+  overflow: hidden;
 }
 
 .vote-row--voted {
   border-color: var(--accent);
   background: linear-gradient(0deg, rgba(77, 163, 255, 0.08), rgba(77, 163, 255, 0.08)),
     var(--surface);
+}
+
+/* 줄 전체가 클릭 영역이다 */
+.vote-row__hit {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.vote-row__hit:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vote-row__hit:disabled {
+  cursor: default;
 }
 
 .vote-row__head {
@@ -43,36 +63,32 @@
   white-space: nowrap;
 }
 
-.vote-row__button {
+/* 누를 수 있다는 표시일 뿐, 실제 클릭은 줄 전체가 받는다 */
+.vote-row__badge {
   flex-shrink: 0;
-  min-width: 60px;
+  min-width: 56px;
   padding: 5px 12px;
   font-size: 13px;
   font-weight: 600;
+  text-align: center;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 999px;
 }
 
-.vote-row__button:hover:not(:disabled) {
+.vote-row__hit:hover:not(:disabled) .vote-row__badge {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.vote-row__button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.vote-row__button--voted,
-.vote-row__button--voted:disabled {
-  opacity: 1;
+.vote-row__badge--voted {
   background: var(--accent);
   border-color: var(--accent);
   color: #08111c;
 }
 
 .vote-row__track {
+  display: block;
   height: 8px;
   background: var(--surface-2);
   border-radius: 999px;
@@ -80,6 +96,7 @@
 }
 
 .vote-row__bar {
+  display: block;
   height: 100%;
   min-width: 2px;
   background: var(--accent);
