@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import kboSchedule from './api/kbo-schedule.ts'
 import kboPreview from './api/kbo-preview.ts'
+import kboStandings from './api/kbo-standings.ts'
 
 type ApiHandler = (request: Request) => Promise<Response>
 
@@ -35,6 +36,7 @@ export default defineConfig({
     kboApiDevServer({
       '/api/kbo-schedule': kboSchedule,
       '/api/kbo-preview': kboPreview,
+      '/api/kbo-standings': kboStandings,
     }),
   ],
   server: {
