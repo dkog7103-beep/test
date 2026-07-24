@@ -1,0 +1,139 @@
+.game-card {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.game-card--live {
+  border-color: rgba(255, 77, 79, 0.55);
+}
+
+.game-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.game-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.game-card__badge--live {
+  background: rgba(255, 77, 79, 0.15);
+  color: var(--live);
+}
+
+.game-card__badge--result {
+  color: var(--text);
+}
+
+.game-card__badge--cancel {
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+
+.game-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: game-card-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes game-card-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card__dot {
+    animation: none;
+  }
+}
+
+.game-card__meta {
+  font-size: 13px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.game-card__teams {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-row__emblem {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.team-row__emblem--fallback {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border-radius: 50%;
+}
+
+.team-row__side {
+  font-size: 11px;
+  color: var(--text-dim);
+  width: 26px;
+  flex-shrink: 0;
+}
+
+.team-row__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-row__score {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+.team-row--winner .team-row__name {
+  font-weight: 700;
+}
+
+.team-row--winner .team-row__score {
+  color: var(--win);
+}
+
+.team-row__score--pending {
+  font-size: 15px;
+  font-weight: 500;
+}

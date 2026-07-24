@@ -1,0 +1,56 @@
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.date-nav__arrow {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background 0.15s ease;
+}
+
+.date-nav__arrow:hover {
+  background: var(--border);
+}
+
+.date-nav__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.date-nav__label {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.date-nav__today {
+  padding: 3px 12px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+
+.date-nav__today:disabled {
+  color: var(--text-dim);
+  border-color: var(--border);
+  cursor: default;
+}
