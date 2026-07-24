@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import DateNav from '../components/DateNav'
 import GameCard from '../components/GameCard'
+import Notice from '../components/Notice'
 import { fetchGames } from '../services/kboApi'
 import type { Game } from '../types/kbo'
 import { formatClock, todayKey } from '../utils/date'
@@ -95,22 +96,20 @@ function HomePage() {
       )}
 
       {loadState === 'error' && (
-        <div className="home__notice" role="alert">
-          <p className="home__notice-title">경기 정보를 불러오지 못했습니다</p>
-          <p className="home__notice-text">{errorMessage}</p>
-          <button type="button" className="home__retry" onClick={reload}>
-            다시 시도
-          </button>
-        </div>
+        <Notice
+          title="경기 정보를 불러오지 못했습니다"
+          tone="error"
+          actionLabel="다시 시도"
+          onAction={reload}
+        >
+          <p>{errorMessage}</p>
+        </Notice>
       )}
 
       {loadState === 'ready' && games.length === 0 && (
-        <div className="home__notice">
-          <p className="home__notice-title">이 날에는 KBO 경기가 없습니다</p>
-          <p className="home__notice-text">
-            날짜를 옮겨서 다른 날의 경기 일정을 확인해 보세요.
-          </p>
-        </div>
+        <Notice title="이 날에는 KBO 경기가 없습니다">
+          <p>날짜를 옮겨서 다른 날의 경기 일정을 확인해 보세요.</p>
+        </Notice>
       )}
 
       {loadState === 'ready' && games.length > 0 && (

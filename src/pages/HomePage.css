@@ -27,36 +27,6 @@
   gap: 12px;
 }
 
-.home__notice {
-  padding: 40px 20px;
-  text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.home__notice-title {
-  margin: 0 0 6px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.home__notice-text {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-dim);
-}
-
-.home__retry {
-  margin-top: 16px;
-  padding: 8px 18px;
-  background: var(--accent);
-  color: #08111c;
-  font-weight: 700;
-  border: none;
-  border-radius: 10px;
-}
-
 .home__skeleton {
   height: 120px;
   background: var(--surface);
