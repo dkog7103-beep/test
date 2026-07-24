@@ -34,11 +34,19 @@ export async function fetchVotes(): Promise<TeamVote[]> {
  * 한 팀에 투표한다.
  * 테이블을 직접 수정하지 않고, 서버에 만들어 둔 vote_for_team 함수만 호출한다.
  * (브라우저에서 득표 수를 임의의 값으로 바꿀 수 없게 하기 위해서다)
+ *
+ * previousTeamCode 를 넘기면 그 팀의 표를 1 빼고 새 팀으로 옮긴다.
  */
-export async function submitVote(teamCode: string): Promise<void> {
+export async function submitVote(
+  teamCode: string,
+  previousTeamCode: string | null = null,
+): Promise<void> {
   if (!supabase) throw new Error(NOT_CONFIGURED)
 
-  const { error } = await supabase.rpc('vote_for_team', { p_team_code: teamCode })
+  const { error } = await supabase.rpc('vote_for_team', {
+    p_team_code: teamCode,
+    p_previous_code: previousTeamCode,
+  })
 
   if (error) {
     throw new Error(`투표를 저장하지 못했습니다. (${error.message})`)

@@ -33,9 +33,9 @@ function TeamVoteRow({
           type="button"
           className={`vote-row__button${isMyVote ? ' vote-row__button--voted' : ''}`}
           onClick={() => onVote(vote.teamCode)}
-          disabled={hasVoted || isSubmitting}
+          disabled={isMyVote || isSubmitting}
         >
-          {isMyVote ? '내 선택' : '투표'}
+          {isMyVote ? '내 선택' : hasVoted ? '변경' : '투표'}
         </button>
       </div>
 

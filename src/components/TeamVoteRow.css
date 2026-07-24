@@ -64,7 +64,8 @@
   cursor: default;
 }
 
-.vote-row__button--voted {
+.vote-row__button--voted,
+.vote-row__button--voted:disabled {
   opacity: 1;
   background: var(--accent);
   border-color: var(--accent);

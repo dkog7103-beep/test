@@ -38,8 +38,18 @@ create policy "team_votes_select"
   to anon, authenticated
   using (true);
 
--- 투표 함수: 팀 코드가 목록에 있을 때만 1 증가시키고 바뀐 값을 돌려준다.
-create or replace function public.vote_for_team(p_team_code text)
+-- 투표 함수
+--   p_team_code      : 이번에 투표할 팀
+--   p_previous_code  : 이 브라우저가 직전에 투표했던 팀 (있으면 1 빼서 옮긴다)
+--
+-- 팀 코드가 목록에 없으면 예외를 던진다. 함수 전체가 하나의 트랜잭션이라
+-- 이 경우 앞에서 뺀 표도 함께 되돌아간다.
+drop function if exists public.vote_for_team(text);
+
+create or replace function public.vote_for_team(
+  p_team_code text,
+  p_previous_code text default null
+)
 returns integer
 language plpgsql
 security definer
@@ -48,6 +58,12 @@ as $$
 declare
   v_count integer;
 begin
+  if p_previous_code is not null and p_previous_code <> p_team_code then
+    update public.team_votes
+       set vote_count = greatest(vote_count - 1, 0)
+     where team_code = p_previous_code;
+  end if;
+
   update public.team_votes
      set vote_count = vote_count + 1
    where team_code = p_team_code
@@ -61,5 +77,5 @@ begin
 end;
 $$;
 
-revoke all on function public.vote_for_team(text) from public;
-grant execute on function public.vote_for_team(text) to anon, authenticated;
+revoke all on function public.vote_for_team(text, text) from public;
+grant execute on function public.vote_for_team(text, text) to anon, authenticated;

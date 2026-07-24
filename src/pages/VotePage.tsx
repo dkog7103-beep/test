@@ -46,13 +46,14 @@ function VotePage() {
   }, [reloadToken])
 
   const handleVote = async (teamCode: string) => {
-    if (votedTeam || submittingTeam) return
+    if (submittingTeam || teamCode === votedTeam) return
 
     setSubmittingTeam(teamCode)
     setVoteError('')
 
     try {
-      await submitVote(teamCode)
+      // 이미 투표한 팀이 있으면 그 팀에서 표를 빼고 옮긴다.
+      await submitVote(teamCode, votedTeam)
       saveVotedTeam(teamCode)
       setVotedTeam(teamCode)
       setVotes(await fetchVotes())
@@ -115,8 +116,8 @@ function VotePage() {
             <span className="vote__total">총 {totalVotes}표</span>
             <span>
               {votedTeam
-                ? '이 브라우저에서는 이미 투표했습니다'
-                : '이 브라우저에서 한 번 투표할 수 있습니다'}
+                ? '다른 팀을 누르면 투표가 옮겨갑니다'
+                : '이 브라우저에서 한 팀을 고를 수 있습니다'}
             </span>
           </div>
 
